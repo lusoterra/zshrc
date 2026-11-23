@@ -126,7 +126,6 @@ lsd() { # for some reason lsd --icon=auto is retarded doesn't know what a tty is
 }
 
 command -v zoxide >/dev/null 2>&1 && alias cd="z"
-command -v moor   >/dev/null 2>&1 && alias less="moor"
 command -v advcp  >/dev/null 2>&1 && alias cp="advcp -gr" || alias cp="cp -r"
 command -v advmv  >/dev/null 2>&1 && alias mv="advmv -g"
 [[ -n "$SUDOBIN" ]] && alias sudo="$SUDOBIN " doas="$SUDOBIN "
@@ -307,11 +306,6 @@ ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(bracketed-paste)
 # fzf
 export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border"
 export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git'
-
-# pager
-command -v moor >/dev/null 2>&1 && \
-    export PAGER="moor" \
-    export MANPAGER="moor"
 
 # cool logo...
 if [[ ( -z "$SKIP_FASTFETCH" && $UID != 0 ) || ( -z "$SKIP_FASTFETCH" && -n $SSH_TTY && $UID = 0 ) ]]; then
