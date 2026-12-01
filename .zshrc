@@ -306,6 +306,7 @@ ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(bracketed-paste)
 # fzf
 export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border"
 export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git'
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --bind=ctrl-h:backward-kill-word"
 
 # cool logo...
 if [[ ( -z "$SKIP_FASTFETCH" && $UID != 0 ) || ( -z "$SKIP_FASTFETCH" && -n $SSH_TTY && $UID = 0 ) ]]; then
